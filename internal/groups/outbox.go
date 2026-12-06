@@ -11,10 +11,9 @@ import (
 
 // Limits on what a call may send back besides its text.
 const (
-	MaxAttachments     = 5        // files per call
-	MaxAttachmentBytes = 20 << 20 // per file (the comms daemon enforces it too)
-	MaxThreadName      = 64       // runes in a new thread's name
-	MaxTopicsPerHour   = 5        // new threads per group per rolling hour
+	MaxAttachments   = 5  // files per call (no size cap: a user account, not a bot)
+	MaxThreadName    = 64 // runes in a new thread's name
+	MaxTopicsPerHour = 5  // new threads per group per rolling hour
 )
 
 // Directives are the code-handled lines a work pass may add to its reply.
@@ -144,7 +143,7 @@ type Skipped struct {
 
 // ValidateAttachments decides which ATTACH paths may be sent. A path must
 // resolve (symlinks followed) to a regular file inside outbox or, for a
-// project group, inside projectDir; be at most MaxAttachmentBytes; and not
+// project group, inside projectDir; and not
 // look like a secret, before or after resolving. A relative path is taken
 // relative to the outbox. At most MaxAttachments are accepted.
 func ValidateAttachments(paths []string, outbox, projectDir string) (ok []string, skipped []Skipped) {
@@ -189,8 +188,6 @@ func ValidateAttachments(paths []string, outbox, projectDir string) (ok []string
 				reason = "not readable"
 			case !info.Mode().IsRegular():
 				reason = "not a regular file"
-			case info.Size() > MaxAttachmentBytes:
-				reason = "over 20 MB"
 			case seen[real]:
 				reason = "listed twice"
 			}

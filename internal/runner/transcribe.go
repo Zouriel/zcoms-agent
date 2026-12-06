@@ -22,7 +22,7 @@ import (
 const (
 	TranscribeTimeout   = 90 * time.Second
 	MaxTranscript       = 4000     // characters kept from one transcript
-	MaxTranscribeAudio  = 25 << 20 // bytes; zcoms already caps media at 20 MB
+	MaxTranscribeAudio  = 25 << 20 // bytes; well above any voice note
 	transcribeAudioBase = "voice"  // the copied file's name, without extension
 )
 

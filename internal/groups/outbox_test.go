@@ -59,7 +59,7 @@ func TestValidateAttachments(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := f.Truncate(MaxAttachmentBytes + 1); err != nil {
+	if err := f.Truncate(100 << 20); err != nil { // past the bot API's 20 MB: still sent
 		t.Fatal(err)
 	}
 	f.Close()
@@ -76,7 +76,7 @@ func TestValidateAttachments(t *testing.T) {
 		inBox, "shot.png", inRepo, outside, escape, env, pem, sec, creds, big, hiddenSecret, outbox,
 		filepath.Join(outbox, "missing.png"),
 	}, outbox, repo)
-	if strings.Join(ok, ",") != inBox+","+inRepo {
+	if strings.Join(ok, ",") != inBox+","+inRepo+","+big {
 		t.Fatalf("ok = %v", ok)
 	}
 	reasons := map[string]string{}
@@ -91,7 +91,6 @@ func TestValidateAttachments(t *testing.T) {
 		pem:                                  "looks like a secret",
 		sec:                                  "looks like a secret",
 		creds:                                "looks like a secret",
-		big:                                  "over 20 MB",
 		hiddenSecret:                         "resolves to a secret",
 		outbox:                               "not a regular file",
 		filepath.Join(outbox, "missing.png"): "not found",

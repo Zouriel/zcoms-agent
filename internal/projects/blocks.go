@@ -54,7 +54,7 @@ func BlockText(transport, group, updates string) string {
 		lines = append(lines,
 			fmt.Sprintf("Screenshots, files and step-by-step progress go to the thread %q, never the main chat:", updates),
 			fmt.Sprintf("zc project say --thread %q --file <path> \"<caption>\"", updates),
-			"(--file is optional and may repeat; photos are sent as photos, 20 MB each).",
+			"(--file is optional and may repeat; photos are sent as photos).",
 			"Files sent without --thread go to that thread automatically. Do not create other",
 			"threads: a --thread name that does not exist is posted to that thread instead.",
 			"Post in the main chat (zc project say \"<text>\" without --thread) only for important",

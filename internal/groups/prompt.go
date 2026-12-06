@@ -204,7 +204,7 @@ func shareNote(outbox string, shell bool) string {
 	if outbox != "" {
 		fmt.Fprintf(&b, "Put files you make in %s (your outbox for this call); files already in this repo can be attached by their path. ", outbox)
 	}
-	fmt.Fprintf(&b, "At most %d files, 20 MB each; never secrets (.env files, keys, credentials). They go to this group only.", MaxAttachments)
+	fmt.Fprintf(&b, "At most %d files; never secrets (.env files, keys, credentials). They go to this group only.", MaxAttachments)
 	if shell && outbox != "" {
 		fmt.Fprintf(&b, "\nScreenshots: when they ask to see the app, take one of a running dev server with "+
 			"`npx playwright screenshot --full-page <url> %s/<name>.png` (or the repo's own screenshot tooling), then ATTACH it. "+

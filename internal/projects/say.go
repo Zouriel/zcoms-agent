@@ -11,10 +11,6 @@ import (
 	"github.com/Zouriel/zcoms/client"
 )
 
-// MaxSayFileBytes caps each file `project say --file` sends (the comms
-// daemon enforces the same 20 MB).
-const MaxSayFileBytes = 20 << 20
-
 // SayOpts is one `project say`: text, an optional thread (topic name or id)
 // and files (absolute paths; photos go as photos). Pin pins a text update and
 // keeps it from disappearing (Telegram).
@@ -171,9 +167,6 @@ func checkSayFile(f string) error {
 	}
 	if !info.Mode().IsRegular() {
 		return fmt.Errorf("%s is not a regular file", f)
-	}
-	if info.Size() > MaxSayFileBytes {
-		return fmt.Errorf("%s is over 20 MB", f)
 	}
 	return nil
 }
